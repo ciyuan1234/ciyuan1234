@@ -501,9 +501,172 @@ CARDS = [
 ]
 
 
-def main() -> None:
+def hex_to_rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
+    h = hex_color.lstrip("#")
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+
+
+def generate_artwork_hero_images() -> None:
+    """Compose the restored HD komorebi artwork inside Style C's crisp 1-bit KITE.ROM pixel window."""
+    src_path = ASSETS / "komorebi-hd.jpg"
+    if not src_path.exists():
+        print("Warning: komorebi-hd.jpg not found, skipping artwork hero banner generation.")
+        return
+
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    src = Image.open(src_path).convert("RGBA")
+
+    # Retina 1600px wide frame (exact 16:9 artwork inside, ~1600x1014 total)
+    W = 1600
+    pad = 10
+    shadow = 12
+    border = 4
+    win_x0, win_y0 = pad, pad
+    win_w = W - pad * 2 - shadow  # 1568
+    inner_w = win_w - border * 2  # 1560
+
+    title_h = 56
+    art_w = inner_w               # 1560
+    art_h = round(art_w * 9 / 16) # 878 (exact 16:9 full image, zero cropping!)
+    status_h = 50
+
+    win_h = border + title_h + border + art_h + border + status_h + border
+    H = pad + win_h + shadow + pad
+
+    art_resized = src.resize((art_w, art_h), Image.Resampling.LANCZOS)
+    # Gentle clarity polish for crisp Retina presentation
+    art_rgb = art_resized.convert("RGB").filter(ImageFilter.UnsharpMask(radius=0.8, percent=45, threshold=2))
+    art_final = art_rgb.convert("RGBA")
+
+    # Load crisp system monospace font
+    font_bold = None
+    font_reg = None
+    for fpath in ("/System/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/SFNSMono.ttf"):
+        if Path(fpath).exists():
+            try:
+                font_bold = ImageFont.truetype(fpath, 22, index=1 if fpath.endswith(".ttc") else 0)
+                font_reg = ImageFont.truetype(fpath, 19, index=0)
+                break
+            except Exception:
+                pass
+    if font_bold is None:
+        font_bold = ImageFont.load_default()
+        font_reg = ImageFont.load_default()
+
     for mode in ("dark", "light"):
-        (ASSETS / f"hero-{mode}.svg").write_text(generate_hero(mode), encoding="utf-8")
+        t = THEMES[mode]
+        canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw = ImageDraw.Draw(canvas)
+
+        ink = hex_to_rgba(t["ink"])
+        surface = hex_to_rgba(t["surface"])
+        bg = hex_to_rgba(t["bg"])
+        dim = hex_to_rgba(t["dim"])
+        muted = hex_to_rgba(t["muted"])
+        coral = hex_to_rgba(t["coral"])
+        sage = hex_to_rgba(t["sage"])
+        ochre = hex_to_rgba(t["ochre"])
+
+        # 1. Hard 1-bit pixel drop shadow
+        draw.rectangle(
+            [win_x0 + shadow, win_y0 + shadow, win_x0 + win_w + shadow - 1, win_y0 + win_h + shadow - 1],
+            fill=ink,
+        )
+
+        # 2. Outer solid ink frame & inner fill
+        draw.rectangle([win_x0, win_y0, win_x0 + win_w - 1, win_y0 + win_h - 1], fill=ink)
+        ix0 = win_x0 + border
+        iy0 = win_y0 + border
+        ix1 = win_x0 + win_w - border - 1
+        draw.rectangle([ix0, iy0, ix1, win_y0 + win_h - border - 1], fill=surface)
+
+        # 3. Top Vintage Title Bar (pinstripes + centered KITE.ROM + coral pixel button)
+        title_y1 = iy0 + title_h - 1
+        # Pinstripes (4 crisp horizontal lines)
+        label = "KITE.ROM"
+        bbox = draw.textbbox((0, 0), label, font=font_bold)
+        tw = bbox[2] - bbox[0]
+        th = bbox[3] - bbox[1]
+        cx = win_x0 + win_w // 2
+        gap_half = tw // 2 + 34
+
+        for py in (iy0 + 14, iy0 + 22, iy0 + 30, iy0 + 38):
+            draw.rectangle([ix0 + 58, py, cx - gap_half, py + 3], fill=dim)
+            draw.rectangle([cx + gap_half, py, ix1 - 58, py + 3], fill=dim)
+
+        # Tiny pixel kite glyph on left of titlebar
+        kx, ky = ix0 + 20, iy0 + 14
+        for dx, dy, col in [
+            (2, 0, ink),
+            (1, 1, coral), (2, 1, sage), (3, 1, sage),
+            (0, 2, coral), (1, 2, ink), (2, 2, ink), (3, 2, coral),
+            (1, 3, sage), (2, 3, coral),
+            (2, 4, ink), (3, 5, coral),
+        ]:
+            draw.rectangle([kx + dx * 4, ky + dy * 4, kx + dx * 4 + 3, ky + dy * 4 + 3], fill=col)
+
+        # Centered KITE.ROM text
+        draw.text((cx - tw // 2, iy0 + (title_h - th) // 2 - 2), label, font=font_bold, fill=ink)
+
+        # Right classic square close box with coral pixel core
+        bx0 = ix1 - 40
+        by0 = iy0 + 14
+        draw.rectangle([bx0, by0, bx0 + 27, by0 + 27], fill=ink)
+        draw.rectangle([bx0 + 4, by0 + 4, bx0 + 23, by0 + 23], fill=bg)
+        draw.rectangle([bx0 + 9, by0 + 9, bx0 + 18, by0 + 18], fill=coral)
+
+        # Horizontal rule below title bar
+        div1_y = title_y1 + 1
+        draw.rectangle([win_x0, div1_y, win_x0 + win_w - 1, div1_y + border - 1], fill=ink)
+
+        # 4. Paste full crystal-sharp 16:9 restored artwork (100% unobstructed!)
+        art_y0 = div1_y + border
+        canvas.paste(art_final, (ix0, art_y0))
+
+        # Horizontal rule below artwork
+        div2_y = art_y0 + art_h
+        draw.rectangle([win_x0, div2_y, win_x0 + win_w - 1, div2_y + border - 1], fill=ink)
+
+        # 5. Bottom 1-Bit Status Bar (Zero overlap on artwork!)
+        st_y0 = div2_y + border
+        draw.rectangle([ix0, st_y0, ix1, st_y0 + status_h - 1], fill=surface)
+
+        # Left pixel accent dot + KITE // @ciyuan1234
+        draw.rectangle([ix0 + 22, st_y0 + 19, ix0 + 33, st_y0 + 30], fill=sage)
+        left_title = "KITE"
+        lt_box = draw.textbbox((0, 0), left_title, font=font_bold)
+        lt_w = lt_box[2] - lt_box[0]
+        lt_h = lt_box[3] - lt_box[1]
+        draw.text((ix0 + 48, st_y0 + (status_h - lt_h) // 2 - 2), left_title, font=font_bold, fill=ink)
+
+        handle_txt = "//  @ciyuan1234"
+        ht_box = draw.textbbox((0, 0), handle_txt, font=font_reg)
+        ht_h = ht_box[3] - ht_box[1]
+        draw.text((ix0 + 48 + lt_w + 18, st_y0 + (status_h - ht_h) // 2 - 2), handle_txt, font=font_reg, fill=muted)
+
+        # Right side: harmonized 3-chip pixel palette (coral + sage + ochre) + OPEN SOURCE · LOCAL-FIRST
+        right_txt = "OPEN SOURCE  ·  LOCAL-FIRST"
+        rt_box = draw.textbbox((0, 0), right_txt, font=font_reg)
+        rt_w = rt_box[2] - rt_box[0]
+        rt_h = rt_box[3] - rt_box[1]
+        rt_x = ix1 - 24 - rt_w
+        draw.text((rt_x, st_y0 + (status_h - rt_h) // 2 - 2), right_txt, font=font_reg, fill=muted)
+
+        # 3 crisp color swatches before right text
+        chip_x = rt_x - 56
+        for idx_c, col in enumerate((coral, sage, ochre)):
+            cx0 = chip_x + idx_c * 14
+            draw.rectangle([cx0, st_y0 + 20, cx0 + 9, st_y0 + 29], fill=col)
+
+        out_webp = ASSETS / f"hero-{mode}.webp"
+        canvas.save(out_webp, "WEBP", quality=93, method=6)
+        print(f"Generated {out_webp.name}: {canvas.size}, {out_webp.stat().st_size // 1024} KB")
+
+
+def main() -> None:
+    generate_artwork_hero_images()
+    for mode in ("dark", "light"):
         (ASSETS / f"section-works-{mode}.svg").write_text(
             generate_divider(mode, "SELECT CARTRIDGE [04]", "PRESS ↵ TO OPEN", "coral"),
             encoding="utf-8",
@@ -526,7 +689,7 @@ def main() -> None:
             )
             (ASSETS / f"card-{c['slug']}-{mode}.svg").write_text(svg, encoding="utf-8")
 
-    print(f"Generated {len(list(ASSETS.glob('*.svg')))} Style C pixel SVG assets in {ASSETS}")
+    print(f"Generated Style C assets in {ASSETS}")
 
 
 if __name__ == "__main__":
