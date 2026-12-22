@@ -1,30 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="36" viewBox="0 0 900 36" fill="none" role="img" aria-label="CONTRIBUTION MATRIX">
-  <defs>
-    <linearGradient id="d_activity_l_line" x1="228" y1="18" x2="781" y2="18" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#059669" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#059669" stop-opacity="0.35"/>
-    </linearGradient>
-  </defs>
-  <style><![CDATA[
-    .shimmer {
-      stroke-dasharray: 44 640;
-      animation: shim 4.8s linear infinite;
-    }
-    @keyframes shim {
-      0% { stroke-dashoffset: 684; }
-      100% { stroke-dashoffset: 0; }
-    }
-  ]]></style>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="38" viewBox="0 0 900 38" fill="none" shape-rendering="crispEdges" role="img" aria-label="ACTIVITY LOG // PIXEL SNAKE">
+  <!-- Pixel Triangle Bullet -->
+  <rect x="8" y="10" width="4" height="12" fill="#3a7d5c"/>
+  <rect x="12" y="12" width="4" height="8" fill="#3a7d5c"/>
+  <rect x="16" y="14" width="4" height="4" fill="#3a7d5c"/>
 
-  <!-- Accent Diamond -->
-  <polygon points="14,13 19,18 14,23 9,18" fill="#059669"/>
-  <text x="30" y="22" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#0f172a">CONTRIBUTION MATRIX</text>
+  <text x="28" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#1c1b18">ACTIVITY LOG // PIXEL SNAKE</text>
+  <text x="892" y="20" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#3a7d5c">AUTO-SYNCED</text>
 
-  <!-- Animated Signal Line -->
-  <line x1="228" y1="18" x2="781" y2="18" stroke="url(#d_activity_l_line)" stroke-width="1"/>
-  <line class="shimmer" x1="228" y1="18" x2="781" y2="18" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
-
-  <!-- Right Tag -->
-  <text x="892" y="22" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#64748b">AUTO-SYNCED</text>
+  <!-- Crisp 2px Dashed Pixel Rule -->
+  <line x1="8" y1="32" x2="892" y2="32" stroke="#6c675d" stroke-width="2" stroke-dasharray="6 6"/>
 </svg>
