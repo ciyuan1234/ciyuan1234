@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """
-Deterministic generator for ciyuan1234 (KITE) GitHub profile — Style C v3 (Hallmark Anti-Slop Refined).
-Applies Hallmark v2 design discipline while preserving the user's restored komorebi artwork & 1-bit pixel craft:
-- Strict 2-ink accent discipline (Leaf Sage lead + Blossom Gold answer) extracted from the illustration.
-- Zero eyebrows, zero tracked-caps labels, zero middle-dot/slash template punctuation, zero copy echoes.
-- Proper font pairing: bold tight-tracked sans for headings & body prose, mono reserved for code/handles.
-- Refined non-glaring hard offset shadows (sage-tinted charcoal on dark, crisp ink on light).
-- prefers-reduced-motion fallback on every SVG.
+Deterministic generator for ciyuan1234 (kite) GitHub profile — v4 Atelier Komorebi Edition.
+Inspired by Hallmark's Atelier (matted fine-art gallery print) and Ink (box-free hairline index):
+- Zero fake OS windows, zero nested boxes, zero card shadows, zero glowing widgets.
+- Matted archival print frame around the restored HD komorebi artwork with silky painterly drifting blossom petals.
+- Box-free, transparent hairline repository rows that blend natively into GitHub Dark and Light modes.
 """
 
 from pathlib import Path
@@ -17,79 +15,37 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
-FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+FONT_SERIF = "'New York', 'Iowan Old Style', Georgia, 'Songti SC', serif"
+FONT_SANS = "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif"
+FONT_MONO = "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
-# Two-ink komorebi palette (Leaf Sage lead + Blossom Gold answer; zero pure #000/#fff)
 THEMES = {
     "dark": {
-        "bg": "#121714",
-        "surface": "#181f1b",
-        "ink": "#f0ede4",
-        "text": "#cbc8be",
-        "muted": "#8e9990",
-        "rule": "#2d3931",
-        "shadow": "#384d3e",   # refined sage-tinted hard offset shadow (never glaring white)
-        "border": "#c9d4c8",   # crisp muted cream-sage border
-        "lead": "#85b867",     # Ink 1: sunlit tree leaf sage
-        "answer": "#e8c55a",   # Ink 2: golden blossom highlight
+        "mat_bg": "#131815",       # quiet matte charcoal-pine lifted gently from GitHub #0d1117
+        "mat_border": "#252e29",   # whisper-thin gallery frame hairline
+        "inner_line": "#2d3731",
+        "ink": "#eceae3",          # warm archival off-white
+        "text": "#aeb6b0",         # calm secondary copy
+        "muted": "#727c75",        # delicate index & language labels
+        "hairline": "#212724",     # native GitHub-harmonized row divider
+        "dot_sage": "#85b867",
+        "dot_gold": "#e5c158",
+        "dot_sky": "#74b4e6",
+        "dot_teal": "#62a88e",
     },
     "light": {
-        "bg": "#f4f2ea",
-        "surface": "#faf8f2",
-        "ink": "#19211c",
-        "text": "#3f4a42",
-        "muted": "#626e65",
-        "rule": "#d2d5cb",
-        "shadow": "#19211c",   # classic zine ink offset shadow
-        "border": "#19211c",
-        "lead": "#357342",     # Ink 1: deep sunlit leaf green
-        "answer": "#b58312",   # Ink 2: warm blossom ochre
+        "mat_bg": "#f7f5ef",       # warm cotton archival mat (Atelier paper)
+        "mat_border": "#e2dfd6",   # whisper-thin paper edge
+        "inner_line": "#dcd8cd",
+        "ink": "#1a211d",          # deep warm charcoal ink
+        "text": "#4c5750",         # calm readable copy
+        "muted": "#7c867f",        # delicate index & language labels
+        "hairline": "#e6e8e5",     # native GitHub-harmonized row divider
+        "dot_sage": "#4a8452",
+        "dot_gold": "#c2921c",
+        "dot_sky": "#3a7cb4",
+        "dot_teal": "#347862",
     },
-}
-
-# 8x8 pixel icons for each repository card
-CARD_ICONS = {
-    "kb": [
-        "...11...",
-        "...11...",
-        "..1..1..",
-        ".1....1.",
-        "11....11",
-        "11111111",
-        "11....11",
-        "........",
-    ],
-    "skills": [
-        "........",
-        "11......",
-        ".11.....",
-        "..11....",
-        ".11.....",
-        "11......",
-        "....2222",
-        "........",
-    ],
-    "pde": [
-        "1.......",
-        "1....22.",
-        "1...2..2",
-        "1..1....",
-        "1.1.....",
-        "11......",
-        "11111111",
-        "........",
-    ],
-    "clip": [
-        "..1111..",
-        ".1....1.",
-        ".111111.",
-        ".1....1.",
-        ".1.22.1.",
-        ".1.2..1.",
-        ".111111.",
-        "........",
-    ],
 }
 
 
@@ -98,23 +54,44 @@ def hex_to_rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
 
 
-def draw_pixel_kite_pil(draw, kx: int, ky: int, s: int, ink, answer, lead) -> None:
-    for dx, dy, col in [
-        (2, 0, ink),
-        (1, 1, answer), (2, 1, lead), (3, 1, lead),
-        (0, 2, answer), (1, 2, ink), (2, 2, ink), (3, 2, answer),
-        (1, 3, lead), (2, 3, answer),
-        (2, 4, ink), (3, 5, answer),
-    ]:
-        draw.rectangle([kx + dx * s, ky + dy * s, kx + dx * s + s - 1, ky + dy * s + s - 1], fill=col)
+def draw_soft_petal(layer, cx: float, cy: float, rx: float, ry: float, angle_deg: float, alpha: int) -> None:
+    """Paint an organic, soft-edged sunlit golden blossom petal matching the illustration's brushwork."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    box = int(max(rx, ry) * 4 + 12)
+    tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    mid = box / 2
+    # Warm sunlit yellow blossom petal with subtle luminous rim
+    td.ellipse([mid - rx, mid - ry, mid + rx, mid + ry], fill=(247, 218, 114, alpha))
+    td.ellipse(
+        [mid - rx * 0.65, mid - ry * 0.65, mid + rx * 0.45, mid + ry * 0.45],
+        fill=(255, 248, 214, int(alpha * 0.85)),
+    )
+    tile = tile.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=False)
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=0.55))
+    layer.alpha_composite(tile, (int(cx - mid), int(cy - mid)))
 
 
-def generate_animated_hero_webps() -> None:
+def draw_soft_mote(layer, cx: float, cy: float, r: float, alpha: int) -> None:
+    """Paint a delicate sunlit komorebi dust mote / warm bokeh speck."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    box = int(r * 6 + 12)
+    tile = Image.new("RGBA", (box, box), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tile)
+    mid = box / 2
+    td.ellipse([mid - r, mid - r, mid + r, mid + r], fill=(255, 250, 224, alpha))
+    tile = tile.filter(ImageFilter.GaussianBlur(radius=1.2))
+    layer.alpha_composite(tile, (int(cx - mid), int(cy - mid)))
+
+
+def generate_atelier_hero_webps() -> None:
     """
-    Generate cinematic 2:1 Animated WebP hero banners (Dark & Light):
-    - Restored HD komorebi artwork framed in a clean 1-bit pixel window (waived 47a by user's Style C preference).
-    - Zero middle-dots, zero '//' punctuation, zero tracked-caps noise; carries handle + motto cleanly once.
-    - 24-frame seamless loop (3.0s) with gentle drifting golden pixel petals & komorebi sunlight glints.
+    Generate museum-grade Matted Fine-Art Print Animated WebP banners (Dark & Light):
+    - Generous archival mat (24px top/sides, 70px bottom caption plate), whisper-thin 1px edge, zero fake chrome.
+    - Full unobstructed 1552x718 cinematic crop of the restored HD komorebi illustration.
+    - 30-frame silky-smooth loop (3.0s) of painterly drifting golden blossom petals & warm backlit sun motes.
     """
     src_path = ASSETS / "komorebi-hd.jpg"
     if not src_path.exists():
@@ -124,206 +101,126 @@ def generate_animated_hero_webps() -> None:
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
     src = Image.open(src_path).convert("RGB")
-    crop_h = round(src.height * 0.755)
+    # Clean cinematic 2.16:1 crop preserving canopy, blossoms, sky, face, hair & sailor bow
+    crop_h = round(src.height * 0.745)
     src_crop = src.crop((0, 0, src.width, crop_h))
 
     W = 1600
-    pad = 10
-    shadow = 12
-    border = 4
-    win_x0, win_y0 = pad, pad
-    win_w = W - pad * 2 - shadow  # 1568
-    inner_w = win_w - border * 2  # 1560
+    mat_side = 24
+    mat_top = 24
+    mat_bottom = 72
+    art_w = W - mat_side * 2               # 1552
+    art_h = round(art_w * crop_h / src.width)  # ~650
+    H = mat_top + art_h + mat_bottom       # ~746
 
-    title_h = 52
-    art_w = inner_w               # 1560
-    art_h = round(art_w * crop_h / src.width)  # ~662
-    status_h = 52
+    art_sharp = (
+        src_crop.resize((art_w, art_h), Image.Resampling.LANCZOS)
+        .filter(ImageFilter.UnsharpMask(radius=0.75, percent=45, threshold=2))
+        .convert("RGBA")
+    )
 
-    win_h = border + title_h + border + art_h + border + status_h + border
-    H = pad + win_h + shadow + pad
+    # Load museum-grade system serif & CJK Songti fonts
+    font_serif = ImageFont.truetype("/System/Library/Fonts/NewYork.ttf", 28) if Path("/System/Library/Fonts/NewYork.ttf").exists() else ImageFont.load_default()
+    font_mono = ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 17, index=0) if Path("/System/Library/Fonts/Menlo.ttc").exists() else ImageFont.load_default()
+    font_song = (
+        ImageFont.truetype("/System/Library/Fonts/Supplemental/Songti.ttc", 20, index=0)
+        if Path("/System/Library/Fonts/Supplemental/Songti.ttc").exists()
+        else font_serif
+    )
 
-    art_resized = src_crop.resize((art_w, art_h), Image.Resampling.LANCZOS)
-    art_sharp = art_resized.filter(ImageFilter.UnsharpMask(radius=0.8, percent=48, threshold=2)).convert("RGBA")
+    N_FRAMES = 30
+    FRAME_MS = 100  # 10 fps silky painterly drift, 3.0s seamless loop
 
-    # Crisp sans for human copy + mono strictly for filename/handle (Hallmark Gate 64)
-    font_mono_bold = font_mono_reg = font_sans_bold = font_sans_reg = None
-    for fpath in ("/System/Library/Fonts/Menlo.ttc", "/System/Library/Fonts/SFNSMono.ttf"):
-        if Path(fpath).exists():
-            try:
-                font_mono_bold = ImageFont.truetype(fpath, 20, index=1 if fpath.endswith(".ttc") else 0)
-                font_mono_reg = ImageFont.truetype(fpath, 18, index=0)
-                break
-            except Exception:
-                pass
-    for fpath in ("/System/Library/Fonts/HelveticaNeue.ttc", "/System/Library/Fonts/Helvetica.ttc"):
-        if Path(fpath).exists():
-            try:
-                font_sans_bold = ImageFont.truetype(fpath, 23, index=1)
-                font_sans_reg = ImageFont.truetype(fpath, 19, index=0)
-                break
-            except Exception:
-                pass
-
-    font_mono_bold = font_mono_bold or ImageFont.load_default()
-    font_mono_reg = font_mono_reg or ImageFont.load_default()
-    font_sans_bold = font_sans_bold or font_mono_bold
-    font_sans_reg = font_sans_reg or font_mono_reg
-
-    N_FRAMES = 24
-    FRAME_MS = 125  # 8 fps retro cadence, 3.0s seamless loop
-
+    # Painterly golden petals — positioned gracefully in the left/right sunlit foliage & sky, never over her face
+    # (start_x, start_y, dx, dy, phase, rx, ry, base_angle, spin_amp)
     PETALS = [
-        (190, 42, -52, 190, 0.00, 6, 0),
-        (345, 18, -44, 175, 0.42, 5, 1),
-        (125, 290, -38, 165, 0.72, 6, 1),
-        (420, 420, -40, 150, 0.25, 5, 0),
-        (1170, 58, -56, 200, 0.15, 6, 0),
-        (1360, 140, -48, 185, 0.58, 6, 1),
-        (1460, 320, -42, 170, 0.85, 5, 0),
-        (1245, 390, -50, 165, 0.33, 5, 1),
-    ]
-    GLINTS = [
-        (1062, 128, 0.00, 4),
-        (1148, 86, 0.35, 3),
-        (292, 92, 0.62, 3),
-        (1312, 232, 0.18, 3),
-        (510, 74, 0.78, 3),
+        (185, 34, -56, 185, 0.00, 6.2, 3.1, 28, 22),
+        (355, 22, -46, 170, 0.44, 5.4, 2.7, -18, 26),
+        (115, 265, -42, 165, 0.72, 6.0, 3.0, 40, 18),
+        (415, 385, -38, 145, 0.22, 5.0, 2.5, -30, 20),
+        (1165, 48, -54, 195, 0.14, 6.4, 3.2, 24, 24),
+        (1355, 130, -48, 180, 0.58, 5.8, 2.9, -22, 22),
+        (1455, 305, -44, 170, 0.86, 5.2, 2.6, 35, 20),
+        (1240, 375, -48, 160, 0.34, 5.5, 2.8, -14, 18),
     ]
 
-    ix0 = win_x0 + border
-    iy0 = win_y0 + border
-    ix1 = win_x0 + win_w - border - 1
-    div1_y = iy0 + title_h
-    art_y0 = div1_y + border
-    div2_y = art_y0 + art_h
-    st_y0 = div2_y + border
+    # Delicate backlit sunlit dust motes near upper bright sun flare & leaves
+    MOTES = [
+        (1058, 124, 0.00, 4.2),
+        (1118, 92, 0.36, 3.0),
+        (985, 76, 0.68, 2.8),
+        (285, 88, 0.25, 3.0),
+        (1295, 215, 0.52, 3.2),
+    ]
 
     for mode in ("dark", "light"):
         t = THEMES[mode]
+        mat_bg = hex_to_rgba(t["mat_bg"])
+        mat_border = hex_to_rgba(t["mat_border"])
+        inner_line = hex_to_rgba(t["inner_line"])
         ink = hex_to_rgba(t["ink"])
-        surface = hex_to_rgba(t["surface"])
-        bg = hex_to_rgba(t["bg"])
-        rule = hex_to_rgba(t["rule"])
         muted = hex_to_rgba(t["muted"])
-        border_c = hex_to_rgba(t["border"])
-        shadow_c = hex_to_rgba(t["shadow"])
-        lead = hex_to_rgba(t["lead"])
-        answer = hex_to_rgba(t["answer"])
 
+        # Pre-render archival gallery mat
         base = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         bd = ImageDraw.Draw(base)
 
-        # Hard 1-bit pixel drop shadow (refined sage-tinted on dark, crisp ink on light)
-        bd.rectangle(
-            [win_x0 + shadow, win_y0 + shadow, win_x0 + win_w + shadow - 1, win_y0 + win_h + shadow - 1],
-            fill=shadow_c,
-        )
-        # Window border + surface
-        bd.rectangle([win_x0, win_y0, win_x0 + win_w - 1, win_y0 + win_h - 1], fill=border_c)
-        bd.rectangle([ix0, iy0, ix1, win_y0 + win_h - border - 1], fill=surface)
+        # Clean crisp rounded archival card (radius 10px at 2x = 5px visual radius, refined & timeless)
+        bd.rounded_rectangle([0, 0, W - 1, H - 1], radius=12, fill=mat_bg, outline=mat_border, width=2)
 
-        # Top titlebar pinstripes + honest lowercase filename kite.rom (Gate 67: no tracked caps)
-        label = "kite.rom"
-        bbox = bd.textbbox((0, 0), label, font=font_mono_bold)
-        tw = bbox[2] - bbox[0]
-        th = bbox[3] - bbox[1]
-        cx = win_x0 + win_w // 2
-        gap_half = tw // 2 + 30
+        # Artwork recessed with whisper-thin 1px hairline around image edge
+        bd.rectangle([mat_side - 1, mat_top - 1, mat_side + art_w, mat_top + art_h], outline=inner_line, width=1)
+        base.paste(art_sharp, (mat_side, mat_top))
 
-        for py in (iy0 + 12, iy0 + 20, iy0 + 28, iy0 + 36):
-            bd.rectangle([ix0 + 56, py, cx - gap_half, py + 3], fill=rule)
-            bd.rectangle([cx + gap_half, py, ix1 - 56, py + 3], fill=rule)
-
-        bd.text((cx - tw // 2, iy0 + (title_h - th) // 2 - 2), label, font=font_mono_bold, fill=ink)
-
-        # Right classic square close box with answer gold pixel
-        bx0 = ix1 - 38
-        by0 = iy0 + 12
-        bd.rectangle([bx0, by0, bx0 + 27, by0 + 27], fill=border_c)
-        bd.rectangle([bx0 + 4, by0 + 4, bx0 + 23, by0 + 23], fill=bg)
-        bd.rectangle([bx0 + 9, by0 + 9, bx0 + 18, by0 + 18], fill=answer)
-
-        # Horizontal rules & artwork
-        bd.rectangle([win_x0, div1_y, win_x0 + win_w - 1, div1_y + border - 1], fill=border_c)
-        base.paste(art_sharp, (ix0, art_y0))
-        bd.rectangle([win_x0, div2_y, win_x0 + win_w - 1, div2_y + border - 1], fill=border_c)
-
-        # Bottom status bar: clean identity + motto stated ONCE (no '//', no middle-dots, no decorative dot)
-        bd.rectangle([ix0, st_y0, ix1, st_y0 + status_h - 1], fill=surface)
+        # Quiet gallery plate caption in the deep bottom mat margin
+        cap_cy = mat_top + art_h + mat_bottom // 2
 
         name_txt = "kite"
-        nt_box = bd.textbbox((0, 0), name_txt, font=font_sans_bold)
-        nt_w = nt_box[2] - nt_box[0]
-        nt_h = nt_box[3] - nt_box[1]
-        bd.text((ix0 + 26, st_y0 + (status_h - nt_h) // 2 - 2), name_txt, font=font_sans_bold, fill=ink)
+        nb = bd.textbbox((0, 0), name_txt, font=font_serif)
+        nw, nh = nb[2] - nb[0], nb[3] - nb[1]
+        bd.text((mat_side + 2, cap_cy - nh // 2 - 4), name_txt, font=font_serif, fill=ink)
 
         handle_txt = "@ciyuan1234"
-        ht_box = bd.textbbox((0, 0), handle_txt, font=font_mono_reg)
-        ht_h = ht_box[3] - ht_box[1]
-        bd.text((ix0 + 26 + nt_w + 18, st_y0 + (status_h - ht_h) // 2 - 1), handle_txt, font=font_mono_reg, fill=muted)
+        hb = bd.textbbox((0, 0), handle_txt, font=font_mono)
+        hh = hb[3] - hb[1]
+        bd.text((mat_side + 2 + nw + 18, cap_cy - hh // 2 - 1), handle_txt, font=font_mono, fill=muted)
 
-        motto_txt = "Praise the great spirit of open source."
-        mt_box = bd.textbbox((0, 0), motto_txt, font=font_sans_reg)
-        mt_w = mt_box[2] - mt_box[0]
-        mt_h = mt_box[3] - mt_box[1]
-        bd.text((ix1 - 26 - mt_w, st_y0 + (status_h - mt_h) // 2 - 2), motto_txt, font=font_sans_reg, fill=muted)
+        motto_txt = "赞美伟大的开源精神"
+        mb = bd.textbbox((0, 0), motto_txt, font=font_song)
+        mw, mh = mb[2] - mb[0], mb[3] - mb[1]
+        bd.text((W - mat_side - 2 - mw, cap_cy - mh // 2 - 2), motto_txt, font=font_song, fill=muted)
 
+        # Render 30 smooth frames with painterly petals clipped strictly inside artwork frame
         frames = []
         for f in range(N_FRAMES):
             u = f / N_FRAMES
+            art_fx = Image.new("RGBA", (art_w, art_h), (0, 0, 0, 0))
+
+            for sx, sy, dx, dy, phase, rx, ry, ang0, spin in PETALS:
+                p = (u + phase) % 1.0
+                fade = math.sin(p * math.pi)
+                alpha = int(min(1.0, fade * 1.35) * 215)
+                if alpha < 18:
+                    continue
+                sway = math.sin(p * math.tau + phase * 5.0) * 16.0
+                px = sx + dx * p + sway
+                py = sy + dy * p
+                ang = ang0 + math.sin(p * math.tau + phase * 3.0) * spin
+                if 10 < px < art_w - 10 and 10 < py < art_h - 10:
+                    draw_soft_petal(art_fx, px, py, rx, ry, ang, alpha)
+
+            for mx, my, phase, mr in MOTES:
+                p = (u + phase) % 1.0
+                pulse = math.sin(p * math.pi)
+                alpha = int(pulse * 165)
+                if alpha < 20:
+                    continue
+                drift_y = my - p * 18.0
+                drift_x = mx + math.sin(p * math.tau) * 5.0
+                draw_soft_mote(art_fx, drift_x, drift_y, mr, alpha)
+
             frame = base.copy()
-            overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            od = ImageDraw.Draw(overlay)
-
-            # Titlebar mini pixel kite gently bobbing
-            bob = -2 if (f % 12) < 6 else 2
-            draw_pixel_kite_pil(od, ix0 + 18, iy0 + 13 + bob, 4, ink, answer, lead)
-
-            # Drifting golden pixel petals
-            for sx, sy, dx_tot, dy_tot, phase, ps, var in PETALS:
-                p = (u + phase) % 1.0
-                alpha_f = math.sin(p * math.pi)
-                alpha = int(min(1.0, alpha_f * 1.45) * 230)
-                if alpha < 25:
-                    continue
-                sway = math.sin(p * math.tau + phase * 6.0) * 14
-                px = int(ix0 + sx + dx_tot * p + sway)
-                py = int(art_y0 + sy + dy_tot * p)
-                if not (ix0 + 8 <= px <= ix1 - 16 and art_y0 + 8 <= py <= div2_y - 16):
-                    continue
-                petal_core = (246, 214, 102, alpha)
-                petal_hi = (255, 248, 206, alpha)
-                petal_sh = (212, 168, 56, int(alpha * 0.85))
-                px -= px % 2
-                py -= py % 2
-                if (f // 3 + var) % 2 == 0:
-                    od.rectangle([px, py, px + ps - 1, py + ps - 1], fill=petal_hi)
-                    od.rectangle([px + ps, py + ps // 2, px + ps * 2 - 1, py + ps + ps // 2 - 1], fill=petal_core)
-                    od.rectangle([px + ps // 2, py + ps, px + ps + ps // 2 - 1, py + ps * 2 - 1], fill=petal_sh)
-                else:
-                    od.rectangle([px + ps, py, px + ps * 2 - 1, py + ps - 1], fill=petal_hi)
-                    od.rectangle([px, py + ps // 2, px + ps - 1, py + ps + ps // 2 - 1], fill=petal_core)
-                    od.rectangle([px + ps // 2, py + ps, px + ps + ps // 2 - 1, py + ps * 2 - 1], fill=petal_sh)
-
-            # Subtle komorebi sunlight pixel sparkles (+)
-            for gx, gy, phase, gs in GLINTS:
-                p = (u + phase) % 1.0
-                pulse = max(0.0, math.sin(p * math.pi))
-                if pulse < 0.32:
-                    continue
-                a_hi = int(pulse * 225)
-                a_lo = int(pulse * 125)
-                cx_g = ix0 + gx
-                cy_g = art_y0 + gy
-                od.rectangle([cx_g, cy_g, cx_g + gs - 1, cy_g + gs - 1], fill=(255, 253, 232, a_hi))
-                if pulse > 0.62:
-                    od.rectangle([cx_g - gs, cy_g, cx_g - 1, cy_g + gs - 1], fill=(255, 245, 190, a_lo))
-                    od.rectangle([cx_g + gs, cy_g, cx_g + gs * 2 - 1, cy_g + gs - 1], fill=(255, 245, 190, a_lo))
-                    od.rectangle([cx_g, cy_g - gs, cx_g + gs - 1, cy_g - 1], fill=(255, 245, 190, a_lo))
-                    od.rectangle([cx_g, cy_g + gs, cx_g + gs - 1, cy_g + gs * 2 - 1], fill=(255, 245, 190, a_lo))
-
-            frame = Image.alpha_composite(frame, overlay)
+            frame.alpha_composite(art_fx, (mat_side, mat_top))
             frames.append(frame)
 
         out_webp = ASSETS / f"hero-{mode}.webp"
@@ -334,193 +231,99 @@ def generate_animated_hero_webps() -> None:
             append_images=frames[1:],
             duration=FRAME_MS,
             loop=0,
-            quality=86,
+            quality=88,
             method=4,
             minimize_size=True,
         )
-        print(f"Generated animated {out_webp.name}: {frames[0].size}, {len(frames)} frames, {out_webp.stat().st_size // 1024} KB")
+        print(f"Generated Atelier {out_webp.name}: {frames[0].size}, {len(frames)} frames, {out_webp.stat().st_size // 1024} KB")
 
 
-def px_rect(x: int, y: int, w: int, h: int, fill: str) -> str:
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"/>'
-
-
-def generate_divider(mode: str, label: str, accent_key: str) -> str:
-    """Sentence-case, untracked section header with crisp 1-bit pixel rule (Hallmark Gates 66 & 67)."""
+def generate_section_header(mode: str, title: str) -> str:
     t = THEMES[mode]
-    accent = t[accent_key]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="40" viewBox="0 0 900 40" fill="none" shape-rendering="crispEdges" role="img" aria-label="{escape(label)}">
-  <rect x="4" y="10" width="6" height="16" fill="{accent}"/>
-  <text x="18" y="24" font-family="{FONT_SANS}" font-size="17" font-weight="700" letter-spacing="-0.3" fill="{t['ink']}">{escape(label)}</text>
-  <line x1="4" y1="36" x2="896" y2="36" stroke="{t['rule']}" stroke-width="2" stroke-dasharray="6 6"/>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="40" viewBox="0 0 900 40" fill="none" role="img" aria-label="{escape(title)}">
+  <text x="2" y="25" font-family="{FONT_SERIF}" font-size="16" font-weight="500" fill="{t['muted']}">{escape(title)}</text>
+  <line x1="0" y1="39.5" x2="900" y2="39.5" stroke="{t['hairline']}" stroke-width="1"/>
 </svg>
 '''
 
 
-def build_card_icon(kind: str, ox: int, oy: int, px_size: int, color: str, hi_color: str) -> str:
-    bmp = CARD_ICONS[kind]
-    rects = []
-    for r, row in enumerate(bmp):
-        for c, bit in enumerate(row):
-            if bit == "1":
-                rects.append(px_rect(ox + c * px_size, oy + r * px_size, px_size, px_size, color))
-            elif bit == "2":
-                rects.append(
-                    f'<rect class="px-blink" x="{ox + c * px_size}" y="{oy + r * px_size}" width="{px_size}" height="{px_size}" fill="{hi_color}"/>'
-                )
-    return "".join(rects)
-
-
-def generate_card(
-    mode: str,
-    title: str,
-    desc: str,
-    lang: str,
-    tags: list[str],
-    accent_key: str,
-    icon_kind: str,
-) -> str:
-    """
-    Hallmark-refined 1-bit cartridge card:
-    - Zero eyebrows (no 'SLOT 01'), zero glued arrows (no '▸' or '↵'), zero middle-dots.
-    - Bold tight-tracked sans-serif title + crisp readable sans description; mono strictly for code tags.
-    - Strict 2-ink accent discipline (Leaf Sage lead + Blossom Gold answer).
-    - Respects prefers-reduced-motion: reduce (Gate 27).
-    """
+def generate_repo_row(mode: str, idx: str, name: str, desc: str, lang: str, dot_key: str) -> str:
+    """Box-free, transparent hairline row inspired by Hallmark's Ink & Atelier — zero card-inside-card."""
     t = THEMES[mode]
-    accent = t[accent_key]
-    other = t["answer"] if accent_key == "lead" else t["lead"]
+    dot = t[dot_key]
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="60" viewBox="0 0 900 60" fill="none" role="img" aria-label="{escape(name)} — {escape(desc)}">
+  <!-- Delicate Italic Serif Index -->
+  <text x="2" y="34" font-family="{FONT_SERIF}" font-size="13" font-style="italic" fill="{t['muted']}">{escape(idx)}</text>
 
-    lang_w = int(len(lang) * 7.6 + 20)
-    lang_x = 414 - lang_w
+  <!-- Crisp Repository Name -->
+  <text x="48" y="34" font-family="{FONT_SANS}" font-size="15.5" font-weight="600" letter-spacing="-0.2" fill="{t['ink']}">{escape(name)}</text>
 
-    # Bottom crisp square code tags (sentence/exact tech names, untracked)
-    tag_svg = []
-    tx = 20
-    for tag in tags:
-        tw = int(len(tag) * 7.0 + 18)
-        tag_svg.append(
-            f'<rect x="{tx}" y="108" width="{tw}" height="22" fill="{t["bg"]}" stroke="{t["rule"]}" stroke-width="1.5"/>'
-            f'<text x="{tx + tw / 2:.1f}" y="122.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="500" fill="{t["muted"]}">{escape(tag)}</text>'
-        )
-        tx += tw + 8
+  <!-- Quiet, Authentic Description -->
+  <text x="232" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="400" fill="{t['text']}">{escape(desc)}</text>
 
-    icon_pixels = build_card_icon(icon_kind, 27, 29, 3, accent, other)
+  <!-- Vertically Aligned Minimal Language Axis (No Box, No Pill) -->
+  <circle cx="836" cy="30" r="3.2" fill="{dot}"/>
+  <text x="848" y="34" font-family="{FONT_MONO}" font-size="12" font-weight="400" fill="{t['muted']}">{escape(lang)}</text>
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="154" viewBox="0 0 440 154" fill="none" shape-rendering="crispEdges" role="img" aria-label="{escape(title)} — {escape(desc)}">
-  <style><![CDATA[
-    .px-blink {{ animation: pxStep 2.2s steps(1, end) infinite; }}
-    @keyframes pxStep {{ 0%, 62% {{ opacity: 1; }} 63%, 100% {{ opacity: 0.35; }} }}
-    @media (prefers-reduced-motion: reduce) {{
-      .px-blink {{ animation: none; opacity: 1; }}
-    }}
-  ]]></style>
-
-  <!-- Refined 1-Bit Hard Offset Shadow -->
-  <rect x="8" y="8" width="428" height="142" fill="{t['shadow']}"/>
-
-  <!-- Sharp Cartridge Body -->
-  <rect x="2" y="2" width="428" height="142" fill="{t['surface']}" stroke="{t['border']}" stroke-width="2"/>
-
-  <!-- Two-Ink Top Cartridge Rail + Grip Notches -->
-  <rect x="4" y="4" width="424" height="5" fill="{accent}"/>
-  <rect x="380" y="4" width="4" height="5" fill="{t['surface']}"/>
-  <rect x="388" y="4" width="4" height="5" fill="{t['surface']}"/>
-  <rect x="396" y="4" width="4" height="5" fill="{t['surface']}"/>
-
-  <!-- 8x8 Pixel Icon Box -->
-  <rect x="20" y="22" width="38" height="38" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1.5"/>
-  {icon_pixels}
-
-  <!-- Clean Bold Repo Name (No Eyebrow, No Glued Arrow) -->
-  <text x="72" y="47" font-family="{FONT_SANS}" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="{t['ink']}">{escape(title)}</text>
-
-  <!-- Language Mono Tag -->
-  <rect x="{lang_x}" y="29" width="{lang_w}" height="22" fill="{t['bg']}" stroke="{t['rule']}" stroke-width="1.5"/>
-  <text x="{lang_x + lang_w / 2:.1f}" y="43.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" fill="{t['ink']}">{escape(lang)}</text>
-
-  <!-- Concrete Factual 1-Line Summary (Crisp Sans Prose, High Contrast) -->
-  <text x="20" y="84" font-family="{FONT_SANS}" font-size="13" font-weight="400" fill="{t['text']}">{escape(desc)}</text>
-
-  <!-- Subtle Inner Dashed Divider -->
-  <line x1="20" y1="97" x2="414" y2="97" stroke="{t['rule']}" stroke-width="1.5" stroke-dasharray="4 4"/>
-
-  <!-- Bottom Tech Tags -->
-  {''.join(tag_svg)}
+  <!-- Single Whisper-Thin Hairline Divider -->
+  <line x1="0" y1="59.5" x2="900" y2="59.5" stroke="{t['hairline']}" stroke-width="1"/>
 </svg>
 '''
 
 
-CARDS = [
+REPOS = [
     {
         "slug": "kb",
-        "title": "kite-agent-kb",
-        "desc": "Multi-agent local Markdown knowledge base and skill protocol",
+        "idx": "01",
+        "name": "kite-agent-kb",
+        "desc": "面向多 Agent 的本地 Markdown 知识库与 Skill 协同协议",
         "lang": "Shell",
-        "tags": ["Markdown", "Agents"],
-        "accent": "lead",
-        "icon": "kb",
+        "dot": "dot_sage",
     },
     {
         "slug": "skills",
-        "title": "MCM_skills",
-        "desc": "CUMCM modeling skills with data contracts and PDE checks",
+        "idx": "02",
+        "name": "MCM_skills",
+        "desc": "数学建模国赛全流程 AI Skill 包，含数据契约与 PDE 校验",
         "lang": "Python",
-        "tags": ["CUMCM", "Skills"],
-        "accent": "answer",
-        "icon": "skills",
+        "dot": "dot_gold",
     },
     {
         "slug": "pde",
-        "title": "MCM_2026",
-        "desc": "1D radial heat and moisture FVM solver with 60 unit tests",
+        "idx": "03",
+        "name": "MCM_2026",
+        "desc": "2026 国赛 A 题一维径向传热与水分扩散有限体积求解器",
         "lang": "Python",
-        "tags": ["FVM", "PDE"],
-        "accent": "lead",
-        "icon": "pde",
+        "dot": "dot_sky",
     },
     {
         "slug": "clip",
-        "title": "KiteClipboard",
-        "desc": "Native macOS 14+ clipboard history with cursor-anchored paste",
+        "idx": "04",
+        "name": "KiteClipboard",
+        "desc": "macOS 14+ 原生剪贴板历史与光标旁快速粘贴工具",
         "lang": "Swift",
-        "tags": ["SwiftUI", "AppKit"],
-        "accent": "answer",
-        "icon": "clip",
+        "dot": "dot_teal",
     },
 ]
 
 
 def main() -> None:
-    generate_animated_hero_webps()
-    for mode in ("dark", "light"):
-        (ASSETS / f"section-works-{mode}.svg").write_text(
-            generate_divider(mode, "Selected work", "lead"),
-            encoding="utf-8",
-        )
-        (ASSETS / f"section-activity-{mode}.svg").write_text(
-            generate_divider(mode, "Contributions", "answer"),
-            encoding="utf-8",
-        )
-        for c in CARDS:
-            svg = generate_card(
-                mode=mode,
-                title=c["title"],
-                desc=c["desc"],
-                lang=c["lang"],
-                tags=c["tags"],
-                accent_key=c["accent"],
-                icon_kind=c["icon"],
-            )
-            (ASSETS / f"card-{c['slug']}-{mode}.svg").write_text(svg, encoding="utf-8")
-
-    # Clean up redundant footer SVGs (motto lives once inside the hero status bar per Gate 69)
-    for stale in ("footer-dark.svg", "footer-light.svg"):
-        p = ASSETS / stale
-        if p.exists():
+    # Remove stale v3 card/activity SVGs cleanly
+    for old_pattern in ("card-*.svg", "section-activity-*.svg", "footer-*.svg"):
+        for p in ASSETS.glob(old_pattern):
             p.unlink()
 
-    print(f"Generated Style C v3 (Hallmark refined) assets in {ASSETS}")
+    generate_atelier_hero_webps()
+    for mode in ("dark", "light"):
+        (ASSETS / f"section-works-{mode}.svg").write_text(
+            generate_section_header(mode, "Selected work"),
+            encoding="utf-8",
+        )
+        for r in REPOS:
+            svg = generate_repo_row(mode, r["idx"], r["name"], r["desc"], r["lang"], r["dot"])
+            (ASSETS / f"row-{r['slug']}-{mode}.svg").write_text(svg, encoding="utf-8")
+
+    print(f"Generated v4 Atelier Komorebi assets in {ASSETS}")
 
 
 if __name__ == "__main__":

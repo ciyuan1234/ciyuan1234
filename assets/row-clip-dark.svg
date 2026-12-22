@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="60" viewBox="0 0 900 60" fill="none" role="img" aria-label="KiteClipboard — macOS 14+ 原生剪贴板历史与光标旁快速粘贴工具">
+  <!-- Delicate Italic Serif Index -->
+  <text x="2" y="34" font-family="'New York', 'Iowan Old Style', Georgia, 'Songti SC', serif" font-size="13" font-style="italic" fill="#727c75">04</text>
+
+  <!-- Crisp Repository Name -->
+  <text x="48" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.2" fill="#eceae3">KiteClipboard</text>
+
+  <!-- Quiet, Authentic Description -->
+  <text x="232" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#aeb6b0">macOS 14+ 原生剪贴板历史与光标旁快速粘贴工具</text>
+
+  <!-- Vertically Aligned Minimal Language Axis (No Box, No Pill) -->
+  <circle cx="836" cy="30" r="3.2" fill="#62a88e"/>
+  <text x="848" y="34" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#727c75">Swift</text>
+
+  <!-- Single Whisper-Thin Hairline Divider -->
+  <line x1="0" y1="59.5" x2="900" y2="59.5" stroke="#212724" stroke-width="1"/>
+</svg>
