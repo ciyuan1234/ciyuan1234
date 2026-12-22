@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="36" viewBox="0 0 900 36" fill="none" role="img" aria-label="CONTRIBUTION MATRIX">
+  <defs>
+    <linearGradient id="d_activity_l_line" x1="228" y1="18" x2="781" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#cbd5e1" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .shimmer {
+      stroke-dasharray: 44 640;
+      animation: shim 4.8s linear infinite;
+    }
+    @keyframes shim {
+      0% { stroke-dashoffset: 684; }
+      100% { stroke-dashoffset: 0; }
+    }
+  ]]></style>
+
+  <!-- Accent Diamond -->
+  <polygon points="14,13 19,18 14,23 9,18" fill="#059669"/>
+  <text x="30" y="22" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#0f172a">CONTRIBUTION MATRIX</text>
+
+  <!-- Animated Signal Line -->
+  <line x1="228" y1="18" x2="781" y2="18" stroke="url(#d_activity_l_line)" stroke-width="1"/>
+  <line class="shimmer" x1="228" y1="18" x2="781" y2="18" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Right Tag -->
+  <text x="892" y="22" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#64748b">AUTO-SYNCED</text>
+</svg>

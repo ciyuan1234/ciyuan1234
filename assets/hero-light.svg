@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" fill="none" role="img" aria-label="KITE — Open Source Engineering">
+  <defs>
+    <linearGradient id="h_l_bg" x1="0" y1="0" x2="900" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f6f9fc"/>
+      <stop offset="100%" stop-color="#eef4fa"/>
+    </linearGradient>
+
+    <linearGradient id="h_l_border" x1="0" y1="0" x2="900" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.48"/>
+      <stop offset="35%" stop-color="#d0d7de"/>
+      <stop offset="70%" stop-color="#d0d7de"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.48"/>
+    </linearGradient>
+
+    <linearGradient id="h_l_title" x1="56" y1="92" x2="410" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="58%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <linearGradient id="h_l_pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="h_l_kite_l" x1="0" y1="-72" x2="-50" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+
+    <linearGradient id="h_l_kite_r" x1="0" y1="-72" x2="50" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <radialGradient id="h_l_aura1" cx="720" cy="150" r="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#7c3aed" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="h_l_aura2" cx="150" cy="135" r="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="h_l_dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" fill-opacity="0.55"/>
+    </pattern>
+
+    <clipPath id="h_l_clip">
+      <rect x="1" y="1" width="898" height="298" rx="16"/>
+    </clipPath>
+
+    <filter id="h_l_glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <path id="h_l_orbit_path1" d="M -112,0 A 112,38 0 1,0 112,0 A 112,38 0 1,0 -112,0"/>
+    <path id="h_l_orbit_path2" d="M 94,0 A 94,31 0 1,1 -94,0 A 94,31 0 1,1 94,0"/>
+  </defs>
+
+  <style><![CDATA[
+    .blink {
+      animation: blinkAnim 1.15s steps(1, end) infinite;
+    }
+    @keyframes blinkAnim {
+      0%, 54% { opacity: 1; }
+      55%, 100% { opacity: 0; }
+    }
+    .trace-flow {
+      stroke-dasharray: 56 420;
+      animation: traceRun 4.6s linear infinite;
+    }
+    .trace-flow-2 {
+      stroke-dasharray: 38 440;
+      animation: traceRun 6.2s linear infinite reverse;
+    }
+    @keyframes traceRun {
+      0% { stroke-dashoffset: 476; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .scan-line {
+      animation: scanSweep 7.5s ease-in-out infinite;
+    }
+    @keyframes scanSweep {
+      0%, 100% { opacity: 0; transform: translateY(0px); }
+      15% { opacity: 0.24; }
+      50% { opacity: 0.10; transform: translateY(270px); }
+      85% { opacity: 0; transform: translateY(270px); }
+    }
+  ]]></style>
+
+  <!-- Main Card Surface -->
+  <g clip-path="url(#h_l_clip)">
+    <rect x="1" y="1" width="898" height="298" rx="16" fill="url(#h_l_bg)"/>
+    <rect x="1" y="1" width="898" height="298" fill="url(#h_l_dots)"/>
+    <rect x="1" y="1" width="898" height="298" fill="url(#h_l_aura1)"/>
+    <rect x="1" y="1" width="898" height="298" fill="url(#h_l_aura2)"/>
+
+    <!-- Subtle Ambient Scan Line -->
+    <rect class="scan-line" x="0" y="12" width="900" height="1.5" fill="url(#h_l_pulse)"/>
+
+    <!-- Background Technical Crosshairs -->
+    <g stroke="#e2e8f0" stroke-width="1">
+      <line x1="546" y1="24" x2="546" y2="276" stroke-dasharray="3 6"/>
+      <line x1="24" y1="54" x2="876" y2="54" stroke-opacity="0.72"/>
+      <line x1="24" y1="252" x2="876" y2="252" stroke-opacity="0.72"/>
+    </g>
+
+    <!-- Aerospace Corner Brackets -->
+    <g stroke="#0284c7" stroke-width="1.6" stroke-linecap="square" opacity="0.75">
+      <path d="M 18 32 L 18 18 L 32 18"/>
+      <path d="M 868 18 L 882 18 L 882 32"/>
+      <path d="M 18 268 L 18 282 L 32 282"/>
+      <path d="M 868 282 L 882 282 L 882 268"/>
+    </g>
+
+    <!-- Top HUD Telemetry Strip -->
+    <g>
+      <circle cx="46" cy="36" r="4" fill="#059669"/>
+      <circle cx="46" cy="36" r="4" stroke="#059669" stroke-width="1.4" fill="none">
+        <animate attributeName="r" values="4;11;4" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.85;0;0.85" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="62" y="40" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="2.2" fill="#475569">SYS // ONLINE</text>
+
+      <!-- Subtle decorative signal bars -->
+      <g opacity="0.55">
+        <rect x="492" y="34" width="3" height="6" rx="1" fill="#0284c7"/>
+        <rect x="498" y="31" width="3" height="9" rx="1" fill="#0284c7"/>
+        <rect x="504" y="28" width="3" height="12" rx="1" fill="#059669"/>
+        <rect x="510" y="32" width="3" height="8" rx="1" fill="#059669"/>
+      </g>
+
+      <text x="854" y="40" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="500" letter-spacing="1.8" fill="#64748b">@ciyuan1234</text>
+    </g>
+
+    <!-- Left Centerpiece: Brand Wordmark & Terminal Strip -->
+    <g>
+      <!-- Subtle Holographic Offset Echo -->
+      <text x="58" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="16" fill="#0284c7" opacity="0.14">KITE</text>
+      <!-- Primary Wordmark -->
+      <text x="54" y="143" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" font-weight="800" letter-spacing="16" fill="url(#h_l_title)">KITE</text>
+
+      <!-- Domain Tagline -->
+      <text x="56" y="175" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="600" letter-spacing="2.5" fill="#475569">AGENTS  ·  SYSTEMS  ·  SCIENTIFIC COMPUTING  ·  OSS</text>
+
+      <!-- Sleek Command Pill (generous padding so cursor never collides across OS fonts) -->
+      <rect x="54" y="196" width="464" height="36" rx="9" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="72" y="218" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#0284c7">❯</text>
+      <text x="92" y="218" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.6" font-weight="500" fill="#0f172a">build --deterministic --verifiable --local-first</text>
+      <rect class="blink" x="454" y="206.5" width="7.5" height="14.5" rx="1.5" fill="#059669"/>
+    </g>
+
+    <!-- Animated Bottom Telemetry Rail -->
+    <g>
+      <path d="M 46 271 L 210 271 L 222 263 L 348 263 L 360 271 L 522 271" stroke="#d0d7de" stroke-width="1.2"/>
+      <path class="trace-flow" d="M 46 271 L 210 271 L 222 263 L 348 263 L 360 271 L 522 271" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round"/>
+
+      <path d="M 564 271 L 656 271 L 668 264 L 754 264 L 766 271 L 854 271" stroke="#d0d7de" stroke-width="1.2"/>
+      <path class="trace-flow-2" d="M 564 271 L 656 271 L 668 264 L 754 264 L 766 271 L 854 271" stroke="#059669" stroke-width="1.8" stroke-linecap="round"/>
+
+      <circle cx="46" cy="271" r="2.2" fill="#0284c7"/>
+      <circle cx="522" cy="271" r="2.2" fill="#059669"/>
+      <circle cx="564" cy="271" r="2.2" fill="#7c3aed"/>
+      <circle cx="854" cy="271" r="2.2" fill="#0284c7"/>
+    </g>
+
+    <!-- Right Centerpiece: Kinetic Wireframe Origami KITE & Orbital Telemetry -->
+    <g transform="translate(720, 150)">
+      <!-- Slowly Rotating Outer Radar Ring -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="42s" repeatCount="indefinite"/>
+        <circle cx="0" cy="0" r="95" stroke="#d0d7de" stroke-width="1" stroke-dasharray="3 7" opacity="0.85"/>
+        <circle cx="95" cy="0" r="2" fill="#0284c7" opacity="0.7"/>
+        <circle cx="-95" cy="0" r="2" fill="#7c3aed" opacity="0.7"/>
+      </g>
+      <circle cx="0" cy="0" r="64" stroke="#d0d7de" stroke-width="0.8" opacity="0.6"/>
+
+      <!-- Ambient Sparkle Dust -->
+      <circle cx="-116" cy="-58" r="1.4" fill="#0284c7">
+        <animate attributeName="opacity" values="0.2;0.85;0.2" dur="3.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="108" cy="-64" r="1.5" fill="#059669">
+        <animate attributeName="opacity" values="0.8;0.15;0.8" dur="2.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="114" cy="54" r="1.4" fill="#7c3aed">
+        <animate attributeName="opacity" values="0.25;0.9;0.25" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Orbit Ring 1 (Tilted -24 deg) -->
+      <g transform="rotate(-24)">
+        <ellipse cx="0" cy="0" rx="112" ry="38" stroke="#0284c7" stroke-width="1.15" stroke-dasharray="6 4" opacity="0.26"/>
+        <circle r="3.4" fill="#0284c7" filter="url(#h_l_glow)">
+          <animateMotion dur="7.5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#h_l_orbit_path1"/>
+          </animateMotion>
+        </circle>
+      </g>
+
+      <!-- Orbit Ring 2 (Tilted +26 deg) -->
+      <g transform="rotate(26)">
+        <ellipse cx="0" cy="0" rx="94" ry="31" stroke="#059669" stroke-width="1.05" opacity="0.26"/>
+        <circle r="2.8" fill="#059669" filter="url(#h_l_glow)">
+          <animateMotion dur="5.8s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#h_l_orbit_path2"/>
+          </animateMotion>
+        </circle>
+      </g>
+
+      <!-- Levitating Origami KITE Crystal -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="0,-5; 0,5; 0,-5" dur="4.8s" repeatCount="indefinite" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"/>
+
+        <!-- Kite Translucent Facets -->
+        <polygon points="0,-72 -50,-10 0,-10" fill="#0284c7" fill-opacity="0.16"/>
+        <polygon points="0,-72 50,-10 0,-10" fill="#059669" fill-opacity="0.10"/>
+        <polygon points="-50,-10 0,74 0,-10" fill="url(#h_l_kite_l)" fill-opacity="0.10"/>
+        <polygon points="50,-10 0,74 0,-10" fill="url(#h_l_kite_r)" fill-opacity="0.16"/>
+
+        <!-- Kite Wireframe Edges -->
+        <polygon points="0,-72 50,-10 0,74 -50,-10" stroke="#0284c7" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+        <!-- Internal Facet Ribs -->
+        <line x1="0" y1="-72" x2="0" y2="74" stroke="#059669" stroke-width="1.15" opacity="0.85"/>
+        <line x1="-50" y1="-10" x2="50" y2="-10" stroke="#0284c7" stroke-width="1.15" opacity="0.8"/>
+        <line x1="0" y1="-72" x2="0" y2="-10" stroke="#0f172a" stroke-width="1.2" opacity="0.5"/>
+        <!-- Inner Diamond Accent -->
+        <polygon points="0,-32 18,-10 0,18 -18,-10" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 2" fill="none" opacity="0.78"/>
+
+        <!-- Breathing Core Crystal -->
+        <polygon points="0,-17 7,-10 0,-3 -7,-10" fill="#0284c7" filter="url(#h_l_glow)">
+          <animate attributeName="opacity" values="0.65;1;0.65" dur="2.6s" repeatCount="indefinite"/>
+        </polygon>
+
+        <!-- Glowing Vertex Nodes -->
+        <circle cx="0" cy="-72" r="3" fill="#0284c7"/>
+        <circle cx="50" cy="-10" r="2.8" fill="#059669"/>
+        <circle cx="-50" cy="-10" r="2.8" fill="#0284c7"/>
+        <circle cx="0" cy="74" r="3" fill="#7c3aed"/>
+
+        <!-- Trailing Kinetic Tail Filament -->
+        <path d="M 0,74 Q 8,86 0,98" stroke="#7c3aed" stroke-width="1.2" stroke-linecap="round" opacity="0.72" fill="none">
+          <animate attributeName="d" values="M 0,74 Q 8,86 0,98; M 0,74 Q -8,86 0,98; M 0,74 Q 8,86 0,98" dur="3.6s" repeatCount="indefinite"/>
+        </path>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp Outer Border -->
+  <rect x="1" y="1" width="898" height="298" rx="16" stroke="url(#h_l_border)" stroke-width="1.25"/>
+</svg>
