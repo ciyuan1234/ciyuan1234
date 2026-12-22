@@ -1,39 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="158" viewBox="0 0 440 158" fill="none" shape-rendering="crispEdges" role="img" aria-label="MCM_2026 — Reproducible 1D radial heat-moisture FVM PDE solver">
-  <!-- Hard 1-Bit Pixel Offset Shadow -->
-  <rect x="8" y="8" width="428" height="146" fill="#f2efe6"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="154" viewBox="0 0 440 154" fill="none" shape-rendering="crispEdges" role="img" aria-label="MCM_2026 — 1D radial heat and moisture FVM solver with 60 unit tests">
+  <style><![CDATA[
+    .px-blink { animation: pxStep 2.2s steps(1, end) infinite; }
+    @keyframes pxStep { 0%, 62% { opacity: 1; } 63%, 100% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .px-blink { animation: none; opacity: 1; }
+    }
+  ]]></style>
+
+  <!-- Refined 1-Bit Hard Offset Shadow -->
+  <rect x="8" y="8" width="428" height="142" fill="#384d3e"/>
 
   <!-- Sharp Cartridge Body -->
-  <rect x="2" y="2" width="428" height="146" fill="#1b201d" stroke="#f2efe6" stroke-width="2"/>
+  <rect x="2" y="2" width="428" height="142" fill="#181f1b" stroke="#c9d4c8" stroke-width="2"/>
 
-  <!-- Cartridge Top Accent Strip & Authentic Grip Notches -->
-  <rect x="4" y="4" width="424" height="6" fill="#74b4e6"/>
-  <rect x="378" y="4" width="4" height="6" fill="#1b201d"/>
-  <rect x="386" y="4" width="4" height="6" fill="#1b201d"/>
-  <rect x="394" y="4" width="4" height="6" fill="#1b201d"/>
+  <!-- Two-Ink Top Cartridge Rail + Grip Notches -->
+  <rect x="4" y="4" width="424" height="5" fill="#85b867"/>
+  <rect x="380" y="4" width="4" height="5" fill="#181f1b"/>
+  <rect x="388" y="4" width="4" height="5" fill="#181f1b"/>
+  <rect x="396" y="4" width="4" height="5" fill="#181f1b"/>
 
-  <!-- Pixel Icon Box -->
-  <rect x="20" y="22" width="38" height="38" fill="#151816" stroke="#f2efe6" stroke-width="1.5"/>
-  <rect x="27" y="29" width="3" height="3" fill="#74b4e6"/><rect x="27" y="32" width="3" height="3" fill="#74b4e6"/><rect x="42" y="32" width="3" height="3" fill="#e8c55a"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="45" y="32" width="3" height="3" fill="#e8c55a"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="27" y="35" width="3" height="3" fill="#74b4e6"/><rect x="39" y="35" width="3" height="3" fill="#e8c55a"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="48" y="35" width="3" height="3" fill="#e8c55a"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="27" y="38" width="3" height="3" fill="#74b4e6"/><rect x="36" y="38" width="3" height="3" fill="#74b4e6"/><rect x="27" y="41" width="3" height="3" fill="#74b4e6"/><rect x="33" y="41" width="3" height="3" fill="#74b4e6"/><rect x="27" y="44" width="3" height="3" fill="#74b4e6"/><rect x="30" y="44" width="3" height="3" fill="#74b4e6"/><rect x="27" y="47" width="3" height="3" fill="#74b4e6"/><rect x="30" y="47" width="3" height="3" fill="#74b4e6"/><rect x="33" y="47" width="3" height="3" fill="#74b4e6"/><rect x="36" y="47" width="3" height="3" fill="#74b4e6"/><rect x="39" y="47" width="3" height="3" fill="#74b4e6"/><rect x="42" y="47" width="3" height="3" fill="#74b4e6"/><rect x="45" y="47" width="3" height="3" fill="#74b4e6"/><rect x="48" y="47" width="3" height="3" fill="#74b4e6"/>
+  <!-- 8x8 Pixel Icon Box -->
+  <rect x="20" y="22" width="38" height="38" fill="#121714" stroke="#2d3931" stroke-width="1.5"/>
+  <rect x="27" y="29" width="3" height="3" fill="#85b867"/><rect x="27" y="32" width="3" height="3" fill="#85b867"/><rect class="px-blink" x="42" y="32" width="3" height="3" fill="#e8c55a"/><rect class="px-blink" x="45" y="32" width="3" height="3" fill="#e8c55a"/><rect x="27" y="35" width="3" height="3" fill="#85b867"/><rect class="px-blink" x="39" y="35" width="3" height="3" fill="#e8c55a"/><rect class="px-blink" x="48" y="35" width="3" height="3" fill="#e8c55a"/><rect x="27" y="38" width="3" height="3" fill="#85b867"/><rect x="36" y="38" width="3" height="3" fill="#85b867"/><rect x="27" y="41" width="3" height="3" fill="#85b867"/><rect x="33" y="41" width="3" height="3" fill="#85b867"/><rect x="27" y="44" width="3" height="3" fill="#85b867"/><rect x="30" y="44" width="3" height="3" fill="#85b867"/><rect x="27" y="47" width="3" height="3" fill="#85b867"/><rect x="30" y="47" width="3" height="3" fill="#85b867"/><rect x="33" y="47" width="3" height="3" fill="#85b867"/><rect x="36" y="47" width="3" height="3" fill="#85b867"/><rect x="39" y="47" width="3" height="3" fill="#85b867"/><rect x="42" y="47" width="3" height="3" fill="#85b867"/><rect x="45" y="47" width="3" height="3" fill="#85b867"/><rect x="48" y="47" width="3" height="3" fill="#85b867"/>
 
-  <!-- Cartridge Slot + Micro Stamp + Repo Name -->
-  <text x="70" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#74b4e6">SLOT 03 · 60 TESTS</text>
-  <text x="70" y="55" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700" fill="#f2efe6">▸ MCM_2026</text>
+  <!-- Clean Bold Repo Name (No Eyebrow, No Glued Arrow) -->
+  <text x="72" y="47" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#f0ede4">MCM_2026</text>
 
-  <!-- Language Pixel Stamp -->
-  <rect x="355" y="25" width="61" height="22" fill="#151816" stroke="#f2efe6" stroke-width="1.5"/>
-  <text x="385.5" y="39.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#f2efe6">Python</text>
+  <!-- Language Mono Tag -->
+  <rect x="349" y="29" width="65" height="22" fill="#121714" stroke="#2d3931" stroke-width="1.5"/>
+  <text x="381.5" y="43.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#f0ede4">Python</text>
 
-  <!-- Crisp Technical Summary -->
-  <text x="20" y="88" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500" fill="#c8c4b8">Reproducible 1D radial heat-moisture FVM PDE solver</text>
+  <!-- Concrete Factual 1-Line Summary (Crisp Sans Prose, High Contrast) -->
+  <text x="20" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#cbc8be">1D radial heat and moisture FVM solver with 60 unit tests</text>
 
   <!-- Subtle Inner Dashed Divider -->
-  <line x1="20" y1="103" x2="416" y2="103" stroke="#363e38" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="20" y1="97" x2="414" y2="97" stroke="#2d3931" stroke-width="1.5" stroke-dasharray="4 4"/>
 
-  <!-- Bottom Micro Tags -->
-  <rect x="20" y="114" width="77" height="20" fill="#151816" stroke="#363e38" stroke-width="1.5"/><text x="58.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#959a92">FVM / PDE</text><rect x="105" y="114" width="97" height="20" fill="#151816" stroke="#363e38" stroke-width="1.5"/><text x="153.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#959a92">Reproducible</text>
-
-  <!-- Blinking Retro Enter Prompt -->
-  <text x="414" y="129" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#74b4e6">↵
-    <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>
-  </text>
+  <!-- Bottom Tech Tags -->
+  <rect x="20" y="108" width="39" height="22" fill="#121714" stroke="#2d3931" stroke-width="1.5"/><text x="39.5" y="122.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#8e9990">FVM</text><rect x="67" y="108" width="39" height="22" fill="#121714" stroke="#2d3931" stroke-width="1.5"/><text x="86.5" y="122.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#8e9990">PDE</text>
 </svg>
