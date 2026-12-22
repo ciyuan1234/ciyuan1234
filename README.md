@@ -47,3 +47,13 @@
     </picture>
   </a>
 </p>
+
+<br />
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ciyuan1234/ciyuan1234/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ciyuan1234/ciyuan1234/output/github-snake-light.svg" />
+    <img alt="GitHub contribution snake" src="https://raw.githubusercontent.com/ciyuan1234/ciyuan1234/output/github-snake-dark.svg" width="100%" />
+  </picture>
+</p>
