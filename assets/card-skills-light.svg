@@ -1,36 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="156" viewBox="0 0 440 156" fill="none" shape-rendering="crispEdges" role="img" aria-label="MCM_skills — Verifiable AI workflow pack · data contracts &amp; PDE gates">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="158" viewBox="0 0 440 158" fill="none" shape-rendering="crispEdges" role="img" aria-label="MCM_skills — Verifiable AI workflow pack · data contracts &amp; PDE gates">
   <!-- Hard 1-Bit Pixel Offset Shadow -->
-  <rect x="8" y="8" width="428" height="144" fill="#1c1b18"/>
+  <rect x="8" y="8" width="428" height="146" fill="#1a211d"/>
 
   <!-- Sharp Cartridge Body -->
-  <rect x="2" y="2" width="428" height="144" fill="#faf7f0" stroke="#1c1b18" stroke-width="2"/>
+  <rect x="2" y="2" width="428" height="146" fill="#fbf9f3" stroke="#1a211d" stroke-width="2"/>
 
-  <!-- Cartridge Top Accent Strip & Grip Notches -->
-  <rect x="4" y="4" width="424" height="6" fill="#d64933"/>
-  <rect x="380" y="4" width="4" height="6" fill="#faf7f0"/>
-  <rect x="388" y="4" width="4" height="6" fill="#faf7f0"/>
-  <rect x="396" y="4" width="4" height="6" fill="#faf7f0"/>
+  <!-- Cartridge Top Accent Strip & Authentic Grip Notches -->
+  <rect x="4" y="4" width="424" height="6" fill="#b88918"/>
+  <rect x="378" y="4" width="4" height="6" fill="#fbf9f3"/>
+  <rect x="386" y="4" width="4" height="6" fill="#fbf9f3"/>
+  <rect x="394" y="4" width="4" height="6" fill="#fbf9f3"/>
 
   <!-- Pixel Icon Box -->
-  <rect x="20" y="22" width="38" height="38" fill="#f4f1ea" stroke="#1c1b18" stroke-width="1.5"/>
-  <rect x="27" y="32" width="3" height="3" fill="#d64933"/><rect x="30" y="32" width="3" height="3" fill="#d64933"/><rect x="30" y="35" width="3" height="3" fill="#d64933"/><rect x="33" y="35" width="3" height="3" fill="#d64933"/><rect x="33" y="38" width="3" height="3" fill="#d64933"/><rect x="36" y="38" width="3" height="3" fill="#d64933"/><rect x="30" y="41" width="3" height="3" fill="#d64933"/><rect x="33" y="41" width="3" height="3" fill="#d64933"/><rect x="27" y="44" width="3" height="3" fill="#d64933"/><rect x="30" y="44" width="3" height="3" fill="#d64933"/><rect x="39" y="47" width="3" height="3" fill="#d64933"/><rect x="42" y="47" width="3" height="3" fill="#d64933"/><rect x="45" y="47" width="3" height="3" fill="#d64933"/><rect x="48" y="47" width="3" height="3" fill="#d64933"/>
+  <rect x="20" y="22" width="38" height="38" fill="#f5f2ea" stroke="#1a211d" stroke-width="1.5"/>
+  <rect x="27" y="32" width="3" height="3" fill="#b88918"/><rect x="30" y="32" width="3" height="3" fill="#b88918"/><rect x="30" y="35" width="3" height="3" fill="#b88918"/><rect x="33" y="35" width="3" height="3" fill="#b88918"/><rect x="33" y="38" width="3" height="3" fill="#b88918"/><rect x="36" y="38" width="3" height="3" fill="#b88918"/><rect x="30" y="41" width="3" height="3" fill="#b88918"/><rect x="33" y="41" width="3" height="3" fill="#b88918"/><rect x="27" y="44" width="3" height="3" fill="#b88918"/><rect x="30" y="44" width="3" height="3" fill="#b88918"/><rect x="39" y="47" width="3" height="3" fill="#1a211d"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="42" y="47" width="3" height="3" fill="#1a211d"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="45" y="47" width="3" height="3" fill="#1a211d"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect><rect x="48" y="47" width="3" height="3" fill="#1a211d"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" calcMode="discrete" repeatCount="indefinite"/></rect>
 
-  <!-- Cartridge Slot Number + Repo Name -->
-  <text x="70" y="35" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#d64933">SLOT 02</text>
-  <text x="70" y="55" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700" fill="#1c1b18">▸ MCM_skills</text>
+  <!-- Cartridge Slot + Micro Stamp + Repo Name -->
+  <text x="70" y="34" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#b88918">SLOT 02 · WORKFLOW</text>
+  <text x="70" y="55" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="700" fill="#1a211d">▸ MCM_skills</text>
 
   <!-- Language Pixel Stamp -->
-  <rect x="357" y="26" width="61" height="22" fill="#f4f1ea" stroke="#1c1b18" stroke-width="1.5"/>
-  <text x="387.5" y="40.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1c1b18">Python</text>
+  <rect x="355" y="25" width="61" height="22" fill="#f5f2ea" stroke="#1a211d" stroke-width="1.5"/>
+  <text x="385.5" y="39.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1a211d">Python</text>
 
-  <!-- 1-Line Crisp Technical Summary -->
-  <text x="20" y="92" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500" fill="#6c675d">Verifiable AI workflow pack · data contracts &amp; PDE gates</text>
+  <!-- Crisp Technical Summary -->
+  <text x="20" y="88" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="500" fill="#464e48">Verifiable AI workflow pack · data contracts &amp; PDE gates</text>
+
+  <!-- Subtle Inner Dashed Divider -->
+  <line x1="20" y1="103" x2="416" y2="103" stroke="#d3d0c4" stroke-width="1.5" stroke-dasharray="4 4"/>
 
   <!-- Bottom Micro Tags -->
-  <rect x="22" y="114" width="97" height="20" fill="#f4f1ea" stroke="#d5cfc2" stroke-width="1.5"/><text x="70.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#6c675d">Agent Skills</text><rect x="127" y="114" width="77" height="20" fill="#f4f1ea" stroke="#d5cfc2" stroke-width="1.5"/><text x="165.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#6c675d">Contracts</text>
+  <rect x="20" y="114" width="97" height="20" fill="#f5f2ea" stroke="#d3d0c4" stroke-width="1.5"/><text x="68.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#677068">Agent Skills</text><rect x="125" y="114" width="77" height="20" fill="#f5f2ea" stroke="#d3d0c4" stroke-width="1.5"/><text x="163.5" y="127.5" text-anchor="middle" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#677068">Contracts</text>
 
   <!-- Blinking Retro Enter Prompt -->
-  <text x="414" y="129" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#d64933">↵
+  <text x="414" y="129" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#b88918">↵
     <animate attributeName="opacity" values="1;0.25;1" dur="1.6s" calcMode="discrete" repeatCount="indefinite"/>
   </text>
 </svg>

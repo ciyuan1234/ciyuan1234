@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="38" viewBox="0 0 900 38" fill="none" shape-rendering="crispEdges" role="img" aria-label="ACTIVITY LOG // PIXEL SNAKE">
   <!-- Pixel Triangle Bullet -->
-  <rect x="8" y="10" width="4" height="12" fill="#3a7d5c"/>
-  <rect x="12" y="12" width="4" height="8" fill="#3a7d5c"/>
-  <rect x="16" y="14" width="4" height="4" fill="#3a7d5c"/>
+  <rect x="8" y="10" width="4" height="12" fill="#3b7a46"/>
+  <rect x="12" y="12" width="4" height="8" fill="#3b7a46"/>
+  <rect x="16" y="14" width="4" height="4" fill="#3b7a46"/>
 
-  <text x="28" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#1c1b18">ACTIVITY LOG // PIXEL SNAKE</text>
-  <text x="892" y="20" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#3a7d5c">AUTO-SYNCED</text>
+  <text x="28" y="20" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.8" fill="#1a211d">ACTIVITY LOG // PIXEL SNAKE</text>
+  <text x="892" y="20" text-anchor="end" font-family="'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1.4" fill="#3b7a46">AUTO-SYNCED</text>
 
   <!-- Crisp 2px Dashed Pixel Rule -->
-  <line x1="8" y1="32" x2="892" y2="32" stroke="#6c675d" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="8" y1="32" x2="892" y2="32" stroke="#d3d0c4" stroke-width="2" stroke-dasharray="6 6"/>
 </svg>
