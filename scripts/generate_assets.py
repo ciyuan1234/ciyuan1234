@@ -10,6 +10,7 @@ Deterministic generator for ciyuan1234 (kite) GitHub profile — v6 (P3 Signed P
 
 from pathlib import Path
 from html import escape
+import argparse
 import math
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,6 +34,7 @@ THEMES = {
         "dot_gold": "#e5c158",
         "dot_sky": "#74b4e6",
         "dot_teal": "#62a88e",
+        "dot_rust": "#d98a5f",
     },
     "light": {
         "bg_rgb": (255, 255, 255, 255),
@@ -47,6 +49,7 @@ THEMES = {
         "dot_gold": "#c2921c",
         "dot_sky": "#3a7cb4",
         "dot_teal": "#347862",
+        "dot_rust": "#b85d38",
     },
 }
 
@@ -456,8 +459,16 @@ def generate_repo_row(mode: str, idx: str, name: str, desc: str, lang: str, dot_
 
 REPOS = [
     {
-        "slug": "kb",
+        "slug": "ssh",
         "idx": "01",
+        "name": "KiteSSH",
+        "desc": "本地优先、安全透明的跨平台 Rust + Tauri SSH 远程工作台",
+        "lang": "Rust",
+        "dot": "dot_rust",
+    },
+    {
+        "slug": "kb",
+        "idx": "02",
         "name": "kite-agent-kb",
         "desc": "面向多 Agent 的本地 Markdown 知识库与 Skill 协同协议",
         "lang": "Shell",
@@ -465,7 +476,7 @@ REPOS = [
     },
     {
         "slug": "skills",
-        "idx": "02",
+        "idx": "03",
         "name": "MCM_skills",
         "desc": "数学建模国赛全流程 AI Skill 包，含数据契约与 PDE 校验",
         "lang": "Python",
@@ -473,7 +484,7 @@ REPOS = [
     },
     {
         "slug": "pde",
-        "idx": "03",
+        "idx": "04",
         "name": "MCM_2026",
         "desc": "2026 国赛 A 题一维径向传热与水分扩散有限体积求解器",
         "lang": "Python",
@@ -481,7 +492,7 @@ REPOS = [
     },
     {
         "slug": "clip",
-        "idx": "04",
+        "idx": "05",
         "name": "KiteClipboard",
         "desc": "macOS 14+ 原生剪贴板历史与光标旁快速粘贴工具",
         "lang": "Swift",
@@ -491,7 +502,16 @@ REPOS = [
 
 
 def main() -> None:
-    generate_p3_postcard_hero_webps()
+    parser = argparse.ArgumentParser(description="Generate ciyuan1234 GitHub profile assets")
+    parser.add_argument(
+        "--rows-only",
+        action="store_true",
+        help="Only regenerate SVG section header and repo rows without re-encoding hero WebPs",
+    )
+    args = parser.parse_args()
+
+    if not args.rows_only:
+        generate_p3_postcard_hero_webps()
     for mode in ("dark", "light"):
         (ASSETS / f"section-works-{mode}.svg").write_text(
             generate_section_header(mode, "Selected work"),
