@@ -15,6 +15,14 @@
     <img alt="Selected work" src="./assets/section-works-dark.svg" width="100%" />
   </picture>
   <br />
+  <a href="https://github.com/ciyuan1234/KiteSSH">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/row-ssh-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/row-ssh-light.svg" />
+      <img alt="KiteSSH" src="./assets/row-ssh-dark.svg" width="100%" />
+    </picture>
+  </a>
+  <br />
   <a href="https://github.com/ciyuan1234/kite-agent-kb">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/row-kb-dark.svg" />
